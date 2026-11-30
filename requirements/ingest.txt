@@ -1,0 +1,6 @@
+# Script d'ingestion (à lancer sur le PC de Fog 1, qui a déjà le modèle)
+requests>=2.31
+numpy>=1.26
+python-dotenv>=1.0
+sentence-transformers>=2.7
+pypdf>=4.0

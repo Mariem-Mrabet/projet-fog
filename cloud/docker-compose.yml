@@ -1,0 +1,24 @@
+# Lancement du Cloud sur le 4e PC (Docker Desktop sous Windows, ou Docker sous Linux) :
+#   cd cloud
+#   docker compose up -d --build
+#   docker compose logs -f
+services:
+  cloud:
+    build:
+      context: ..
+      dockerfile: cloud/Dockerfile
+    container_name: fog-cloud
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      - DATA_DIR=/data
+    ports:
+      - "8000:8000"
+    volumes:
+      - cloud-data:/data
+    # Le Cloud n'a besoin que d'environ 300 Mo (aucun modèle chargé : le LLM est chez Groq).
+    mem_limit: 1g
+
+volumes:
+  cloud-data:

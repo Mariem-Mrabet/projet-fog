@@ -1,0 +1,2 @@
+# PC de Maryem : LLM local (Ollama s'installe à part : https://ollama.com)
+-r base.txt
