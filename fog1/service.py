@@ -1,10 +1,10 @@
-"""Logique de Fog 1 (Yessine) : entrée, embedding, cache, complexité, charge, journal.
+"""Logique de Fog 1 (Yessine) : entr?e, embedding, cache, complexit?, charge, journal.
 
-Fog 1 ne parle qu'à Fog 2. Parcours :
-  1. embedding de la question (calculé une seule fois, transmis ensuite à tous)
-  2. cache sémantique : similarité >= SEUIL_CACHE -> réponse immédiate (route "cache")
-  3. sinon : évaluation de la complexité (> MAX_MOTS mots -> force_cloud) puis appel Fog 2
-  4. mise en cache des réponses validées, journalisation de la route
+Fog 1 ne parle qu'? Fog 2. Parcours :
+  1. embedding de la question (calcul? une seule fois, transmis ensuite ? tous)
+  2. cache s?mantique : similarit? >= SEUIL_CACHE -> r?ponse imm?diate (route "cache")
+  3. sinon : ?valuation de la complexit? (> MAX_MOTS mots -> force_cloud) puis appel Fog 2
+  4. mise en cache des r?ponses valid?, journalisation de la route
 """
 import logging
 import time
@@ -44,7 +44,7 @@ class Fog1:
         if entree is not None and sim >= config.SEUIL_CACHE:
             res = {"answer": entree["answer"], "route": "cache", "validated": True,
                    "score": round(sim, 4), "sources": entree.get("sources", []),
-                   "details": {"route_origine": entree.get("route")}}
+                   "details": {"route_origine": entree.get("route"}}}
         else:
             try:
                 r = client.post(f"{config.FOG2_URL}/answer_local",
@@ -55,8 +55,8 @@ class Fog1:
                        "sources": r.get("sources", []), "details": r.get("details", {})}
             except client.ErreurService as e:
                 log.error("Fog 2 injoignable : %s", e)
-                res = {"answer": "Le service est momentanément indisponible (Fog 2 injoignable). "
-                                 "Réessayez dans un instant.",
+                res = {"answer": "Le service est momentan?ment indisponible (Fog 2 injoignable). "
+                                 "R?essayez dans un instant.",
                        "route": "erreur", "validated": False, "score": None, "sources": [],
                        "details": {"erreur": str(e)}}
             if res["validated"] and res["route"] in ROUTES_CACHABLES and res["answer"]:

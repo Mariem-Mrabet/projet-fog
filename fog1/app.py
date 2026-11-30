@@ -1,4 +1,4 @@
-"""Fog 1 (Yessine) – API d'entrée. Lancer avec : python run.py fog1"""
+"""Fog 1 (Yessine) ? API d'entr?e. Lancer avec : python run.py fog1"""
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
@@ -17,13 +17,13 @@ etat = {}
 
 @asynccontextmanager
 async def lifespan(app):
-    log.info("Chargement du modèle d'embedding (%s)…", config.EMBED_MODEL)
+    log.info("Chargement du mod?le d'embedding (%s)?", config.EMBED_MODEL)
     etat["fog1"] = Fog1()
-    log.info("Fog 1 prêt. Fog 2 = %s | cache = %d entrées", config.FOG2_URL, etat["fog1"].cache.taille())
+    log.info("Fog 1 pr?t. Fog 2 = %s | cache = %d entr?es", config.FOG2_URL, etat["fog1"].cache.taille())
     yield
 
 
-app = FastAPI(title="Fog 1 – Entrée, cache et supervision", lifespan=lifespan)
+app = FastAPI(title="Fog 1 ? Entr?e, cache et supervision", lifespan=lifespan)
 
 
 LIENS = " ".join(f'<a href="{url}/" target="_blank">{nom}</a>' for nom, url in
@@ -37,13 +37,13 @@ def accueil():
 
 @app.post("/ask")
 def ask(req: AskIn):
-    """Point d'entrée unique des utilisateurs : {query} -> {answer, route, validated, ...}"""
+    """Point d'entr?e unique des utilisateurs : {query} -> {answer, route, validated, ...}"""
     return etat["fog1"].ask(req.query)
 
 
 @app.post("/embed", dependencies=[Depends(verifier_token)])
 def embed(req: EmbedIn):
-    """Utilisé par le script d'ingestion pour indexer la base avec le même modèle."""
+    """Utilis? par le script d'ingestion pour indexer la base avec le m?me mod?le."""
     return {"embeddings": etat["fog1"].embed(req.texts), "modele": config.EMBED_MODEL}
 
 
@@ -61,7 +61,7 @@ def journal(n: int = 50):
 
 @app.get("/status")
 def status():
-    """Supervision : état de Fog 1 + état agrégé renvoyé par Fog 2 (Fog 2, Fog 3, Cloud)."""
+    """Supervision : ?tat de Fog 1 + ?tat agr?g? renvoy? par Fog 2 (Fog 2, Fog 3, Cloud)."""
     s = {"fog1": {"ok": True, **load.etat(), "cache": etat["fog1"].cache.taille()}}
     try:
         s.update(client.get(f"{config.FOG2_URL}/status", timeout=8))

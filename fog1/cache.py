@@ -1,9 +1,9 @@
-"""Cache sémantique de Fog 1.
+"""Cache ?mentique de Fog 1.
 
-Une question dont l'embedding est à une similarité >= SEUIL_CACHE d'une question
-déjà résolue et VALIDÉE reçoit directement la réponse mémorisée (chemin "cache").
-Le cache apprend : chaque réponse validée (locale ou Cloud) y est ajoutée.
-Persisté dans un fichier JSON pour survivre aux redémarrages.
+Une question dont l'embedding est ? une similarit? >= SEUIL_CACHE d'une question
+d?j? r?solue et VALID?E re?oit directement la r?ponse m?moris?e (chemin "cache").
+Le cache apprend : chaque r?ponse valid?e (locale ou Cloud) y est ajout?e.
+Persist? dans un fichier JSON pour survivre aux red?marrages.
 """
 import json
 import threading
@@ -15,7 +15,7 @@ import numpy as np
 
 from common import config
 
-SEUIL_DOUBLON = 0.98  # au-dessus : on remplace l'entrée existante au lieu d'en ajouter une
+SEUIL_DOUBLON = 0.98  # au-dessus : on remplace l'entr?e existante au lieu d'en ajouter une
 
 
 def _normer(v) -> np.ndarray:
@@ -37,14 +37,14 @@ class CacheSemantique:
 
     # ------------------------------------------------------------------ public
     def chercher(self, embedding, light: bool = False) -> Tuple[Optional[dict], float]:
-        """Renvoie (entrée la plus proche, similarité) ou (None, 0.0)."""
+        """Renvoie (entr?e la plus proche, similarit?) ou (None, 0.0)."""
         with self._lock:
             if self._mat is None or not len(self.entrees):
                 return None, 0.0
             v = _normer(embedding)
             mat, decalage = self._mat, 0
             if light and len(self.entrees) > config.CACHE_RECENT_LIGHT:
-                # Mode allégé : on ne compare qu'aux entrées les plus récentes.
+                # Mode all?g? : on ne compare qu'aux entr?es les plus r?centes.
                 decalage = len(self.entrees) - config.CACHE_RECENT_LIGHT
                 mat = mat[decalage:]
             sims = mat @ v

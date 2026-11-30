@@ -1,11 +1,10 @@
-"""Journal des routes (JSONL) et indicateurs de Fog 1."""
-import json
+"""Journal des routes (JSONL) et indicateurs de Fog 1."""import json
 import threading
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROUTES_FOG = ("cache", "local", "local_verifie")  # résolues sans réponse du Cloud
+ROUTES_FOG = ("cache", "local", "local_verifie")  # r?solues sans r?ponse du Cloud
 
 
 class Journal:
@@ -38,7 +37,7 @@ class Journal:
         entrees = self.lire()
         total = len(entrees)
         if not total:
-            return {"total": 0, "message": "Aucune requête journalisée pour l'instant."}
+            return {"total": 0, "message": "Aucune requ?te journalis?e pour l'instant."}
         par_route = Counter(e.get("route", "?") for e in entrees)
         lat = defaultdict(list)
         for e in entrees:
